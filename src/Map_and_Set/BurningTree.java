@@ -1,0 +1,68 @@
+package Map_and_Set;
+
+import BinaryTrees.Revision.Node;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.Queue;
+
+class Pair{
+    Node node;
+    int dist;
+
+    public Pair(Node node, int dist) {
+        this.node = node;
+        this.dist = dist;
+    }
+}
+public class BurningTree {
+    static Node start;
+    static HashMap<Node,Node> parent;
+    public int minTime(Node root, int target) {
+        // code here
+        start = null;
+        parent = new HashMap<>();
+        dfs(root,target);
+        Queue<Pair> q = new LinkedList<>();
+        q.add(new Pair(start,0));
+        HashSet<Node> brund = new HashSet<>();
+        brund.add(start);
+        int time = 0;
+        while(!q.isEmpty()) {
+            Pair front = q.remove();
+            int dist = front.dist;
+            time = Math.max(time,dist);
+            Node node = front.node;
+            if(node.left != null && !brund.contains(node.left));
+            q.add(new Pair(node.left,dist + 1));
+            brund.add(node.left);
+
+            if(node.right != null && !brund.contains(node.right));
+            q.add(new Pair(node.right,dist + 1));
+            brund.add(node.right);
+
+            if(parent.containsKey(node) && !brund.contains(parent.get(node))){
+                q.add(new Pair(parent.get(node),dist + 1));
+                brund.add(parent.get(node));
+            }
+        }
+        return time;
+    }
+    private void dfs(Node root, int target) {
+        if(root == null){
+            return;
+        }
+        if(root.data == target){
+            start = root;
+        }
+        if(root.left != null){
+            parent.put(root.left,root);
+        }
+        if(root.right != null){
+            parent.put(root.right,root);
+        }
+        dfs(root.left,target);
+        dfs(root.right,target);
+    }
+}
