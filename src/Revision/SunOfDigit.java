@@ -1,18 +1,17 @@
 package Revision;
+import java.util.Arrays;
+class Student {
 
-import java.util.Scanner;
-
+}
 public class SunOfDigit {
-    static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter the number");
-        int n = sc.nextInt();
-         int sum = 0;
-         while(n != 0){
-             int digit  = n % 10;
-             sum += digit ;
-            n =  n / 10;
-         }
-        System.out.println(sum);
+
+
+    public class exceptionssss {
+        public static void main(String[] args) {
+
+            Student st = new Student();
+            System.out.println(st);
+
+        }
     }
 }
